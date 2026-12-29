@@ -3,12 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#123553">
-  <meta name="description" content="جولة تصوّرية في مساكن برج خليفة بدبي، من الواجهة الزجاجية إلى إطلالات المدينة ومرافق السكّان.">
+  <meta name="theme-color" content="#0c2338">
+  <meta name="description" content="جولة تفاعلية شاملة في مساكن برج خليفة بدبي، من الواجهة الزجاجية إلى مستكشف المخططات، مقياس الارتفاع، حاسبة التملك، ومرافق السكّان.">
+  <meta property="og:title" content="مساكن برج خليفة في دبي | ذُرى">
+  <meta property="og:description" content="تجربة عقارية تفاعلية متكاملة لاستكشاف مساكن برج خليفة، مع إطلالة جوّية حيّة لطائرة الإمارات ومخططات الطوابق وحاسبة التمويل.">
   <title>مساكن برج خليفة في دبي | ذُرى</title>
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" href="assets/alexandria.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/emirates.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script defer src="assets/gsap.js"></script>
   <script defer src="app.js"></script>
@@ -26,6 +29,18 @@
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
   <symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="m3 17 5-5q1-1 2 0l6 6m-2-2 3-3q1-1 2 0l2 2"/></symbol>
   <symbol id="phone" viewBox="0 0 24 24"><path d="M5.5 3H9l1.6 5.3-2.2 2.2a14 14 0 0 0 5.1 5.1l2.2-2.2L21 15v3.5a2.6 2.6 0 0 1-2.8 2.5A17 17 0 0 1 3 5.8 2.6 2.6 0 0 1 5.5 3Z"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M3 10h9V3m0 7v11m0-7h9M8 10v4"/></symbol>
+  <symbol id="height" viewBox="0 0 24 24"><path d="M12 2v20m-4-17 4-3 4 3m-8 14 4 3 4-3M3 8h3m-3 4h4m-4 4h3"/></symbol>
+  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2"/><path d="M8 6.5h8v3.5H8zM8 13.5h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.8-9.2-9A5.4 5.4 0 0 1 12 6.8a5.4 5.4 0 0 1 9.2 4.7c-1.7 4.2-9.2 9-9.2 9Z"/></symbol>
+  <symbol id="plane" viewBox="0 0 24 24"><path d="m22 12-6.5-1.5L10 3H8l2.5 7.2L5 11.2 2.8 9H1.5l1.2 3-1.2 3h1.3L5 12.8l5.5 1L8 21h2l5.5-7.5L22 12Z"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M12 3 9.8 9.8 3 12l6.8 2.2L12 21l2.2-6.8L21 12l-6.8-2.2Z"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M4 6h7v12H4zM13 6h7v12h-7zM8 10h2m4 4h2"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></symbol>
 </svg>
 
 <header class="mast">
@@ -33,16 +48,25 @@
     <svg aria-hidden="true"><use href="#logo"/></svg>
     <span>ذُرى<small>للعقارات</small></span>
   </a>
+  <nav class="desk-nav" aria-label="روابط سريعة">
+    <a href="#tower">البرج</a>
+    <a href="#homes">المساكن</a>
+    <a href="#amenities">المرافق</a>
+    <button type="button" data-open="units">المخططات</button>
+    <button type="button" data-open="calculator">حاسبة التملك</button>
+  </nav>
   <div class="tools">
-    <button class="menu-button circle" aria-label="افتح القائمة" aria-haspopup="dialog" data-open="menu">
+    <button class="menu-button circle" type="button" aria-label="افتح القائمة" aria-haspopup="dialog" data-open="menu">
       <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M3 9.5h20M3 16.5h20"/></svg>
     </button>
-    <button class="pill" aria-haspopup="dialog" data-open="contact">استفسر الآن <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    <button class="pill" type="button" aria-haspopup="dialog" data-open="contact">احجز معاينة <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
   </div>
 </header>
 
-<main id="journey" aria-label="جولة في برج خليفة">
+<main id="journey" aria-label="جولة تفاعلية في برج خليفة">
   <div class="stage">
+
+    <!-- 01. Cover Scene -->
     <section class="scene cover" id="home" aria-label="برج خليفة">
       <div class="plate" aria-hidden="true">
         <div class="backdrop">
@@ -69,115 +93,636 @@
       </svg>
       <div class="vapor west" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
       <div class="vapor east" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
-      <div class="sun-control" role="group" aria-label="إضاءة المشهد">
-        <button aria-pressed="true" title="الشروق" aria-label="الشروق" data-sky="day"><svg aria-hidden="true"><use href="#sun"/></svg></button>
-        <button aria-pressed="false" title="الليل" aria-label="الليل" data-sky="night"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+
+      <div class="cover-controls">
+        <div class="sun-control" role="group" aria-label="إضاءة المشهد">
+          <button type="button" aria-pressed="true" title="الشروق" aria-label="الشروق" data-sky="day"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+          <button type="button" aria-pressed="false" title="الليل" aria-label="الليل" data-sky="night"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+        </div>
+        <button class="plane-toggle circle" type="button" aria-pressed="true" title="إظهار أو إخفاء طائرة الإمارات" aria-label="طائرة الإمارات">
+          <svg aria-hidden="true"><use href="#plane"/></svg>
+        </button>
       </div>
-      <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener" aria-label="عرض موقع برج خليفة على الخريطة"><svg aria-hidden="true"><use href="#pin"/></svg>وسط مدينة دبي</a>
+
+      <div class="place-meta">
+        <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener" aria-label="عرض موقع برج خليفة على الخريطة"><svg aria-hidden="true"><use href="#pin"/></svg>وسط مدينة دبي</a>
+        <span class="dubai-time" aria-label="التوقيت المحلي في دبي"><svg aria-hidden="true"><use href="#clock"/></svg><bdi id="dubai-clock">--:--</bdi></span>
+      </div>
     </section>
 
+    <!-- 02. Tower & Architecture Scene -->
     <section class="scene building" id="tower" aria-labelledby="tower-title">
       <div class="lens" aria-hidden="true">
         <img class="photo" src="assets/facade.webp" alt="">
         <img class="detail" src="assets/facade.webp" alt="">
       </div>
       <div class="copy">
+        <span class="kicker">01 · العمارة والارتفاع</span>
         <h2 id="tower-title">من هنا <br>ترى دبي كلّها</h2>
         <p>يرتفع برج خليفة <bdi>828</bdi> متراً في قلب دبي. تلتفّ أجنحته الثلاثة حول محور واحد، فتتغيّر الإطلالة من طابق إلى آخر.</p>
-        <a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener">الموقع على الخريطة <svg aria-hidden="true"><use href="#pin"/></svg></a>
+        <div class="stats-row" aria-label="أرقام برج خليفة">
+          <div><strong><bdi>828</bdi> م</strong><span>الارتفاع الكلّي</span></div>
+          <div><strong><bdi>163</bdi></strong><span>طابقاً مأهولاً</span></div>
+          <div><strong><bdi>900</bdi></strong><span>وحدة سكنية</span></div>
+          <div><strong><bdi>57</bdi></strong><span>مصعداً سريعاً</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="altitude" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#height"/></svg>مقياس الارتفاع التفاعلي</button>
+          <a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener">على الخريطة <svg aria-hidden="true"><use href="#pin"/></svg></a>
+        </div>
       </div>
     </section>
 
+    <!-- 03. Private Lobby & Concierge Scene -->
+    <section class="scene lobby" id="lobby" aria-labelledby="lobby-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/lobby.webp" alt="">
+      </div>
+      <div class="copy">
+        <span class="kicker">02 · الوصول والضيافة</span>
+        <h2 id="lobby-title">بهو خاص <br>يليق بخصوصيّتك</h2>
+        <p>مداخل سكنية معزولة عن الحركة السياحية، مع كونسيرج على مدار الساعة، وخدمة صفّ السيارات، وربط مباشر مكيّف مع دبي مول.</p>
+        <div class="stats-row" aria-label="مزايا الوصول">
+          <div><strong><bdi>24/7</bdi></strong><span>خدمة كونسيرج</span></div>
+          <div><strong><bdi>3</bdi></strong><span>مداخل خاصة</span></div>
+          <div><strong>مباشر</strong><span>ممرّ لدبي مول</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="amenities-guide" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#spark"/></svg>دليل خدمات السكّان</button>
+          <button class="inline" type="button" data-open="gallery" data-slide="6" aria-haspopup="dialog">شاهد البهو <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. Residences & Floor Plans Scene -->
     <section class="scene homes" id="homes" aria-labelledby="homes-title">
       <div class="lens" aria-hidden="true">
         <img class="photo" src="assets/living.webp" alt="">
         <img class="detail" src="assets/living.webp" alt="">
       </div>
       <div class="copy">
+        <span class="kicker">03 · المساكن والمخططات</span>
         <h2 id="homes-title">دبي من <br>غرفة المعيشة</h2>
-        <p>تضمّ مساكن برج خليفة <bdi>900</bdi> وحدة سكنية، من استوديو لشخص واحد إلى شقّة عائلية بأربع غرف نوم.</p>
-        <button class="pill" data-open="gallery" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#photos"/></svg>معرض المساكن</button>
+        <p>تضمّ مساكن برج خليفة <bdi>900</bdi> وحدة سكنية، من استوديو أنيق إلى شقق عائلية بأربع غرف نوم وأجنحة علوية بانورامية.</p>
+        <div class="stats-row" aria-label="تفاصيل الوحدات">
+          <div><strong><bdi>50–520</bdi></strong><span>م² مساحة الوحدات</span></div>
+          <div><strong><bdi>3.6</bdi> م</strong><span>ارتفاع الأسقف</span></div>
+          <div><strong>مزدوج</strong><span>زجاج عازل حراري</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="units" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#plan"/></svg>مستكشف المخططات</button>
+          <button class="inline" type="button" data-open="gallery" data-slide="0" aria-haspopup="dialog">معرض الصور <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        </div>
       </div>
     </section>
 
+    <!-- 05. Penthouse & Payment Plan Scene -->
+    <section class="scene penthouse" id="penthouse" aria-labelledby="penthouse-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/penthouse.webp" alt="">
+      </div>
+      <div class="copy">
+        <span class="kicker">04 · الأجنحة العلوية والتمويل</span>
+        <h2 id="penthouse-title">إشراقة الصباح <br>فوق السحاب</h2>
+        <p>أجنحة الأدوار المرتفعة تطلّ على ساحل الخليج العربي وخطّ الأفق فوق الغيم. خطّط تملّكك عبر حاسبة التمويل وخطة الدفع المرنة.</p>
+        <div class="stats-row" aria-label="خيارات التملك">
+          <div><strong><bdi>20%</bdi></strong><span>أقل دفعة أولى</span></div>
+          <div><strong><bdi>25</bdi> سنة</strong><span>أطول مدّة تمويل</span></div>
+          <div><strong><bdi>60/40</bdi></strong><span>خطة سداد بديلة</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="calculator" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#calc"/></svg>حاسبة التملك والأقساط</button>
+          <button class="inline" type="button" data-open="gallery" data-slide="4" aria-haspopup="dialog">شاهد الجناح <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06. Sky Pool & Wellness Scene -->
     <section class="scene pool" id="amenities" aria-labelledby="pool-title">
       <div class="lens" aria-hidden="true">
         <img class="photo" src="assets/pool.webp" alt="">
         <img class="detail" src="assets/pool.webp" alt="">
       </div>
       <div class="copy">
+        <span class="kicker">05 · المرافق والرفاهية</span>
         <h2 id="pool-title">سباحة فوق <br>أفق المدينة</h2>
-        <p>في الطابقين <bdi>43</bdi> و<bdi>76</bdi>، مسابح وجاكوزي وصالات لياقة خاصة بالسكّان، ومساحات تجمعك بالأهل والأصدقاء.</p>
-        <button class="inline" data-open="gallery" data-slide="3" aria-haspopup="dialog">شاهد المسبح <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        <p>في الطابقين <bdi>43</bdi> و<bdi>76</bdi>، مسابح وجاكوزي وصالات لياقة وسبا خاصة بالسكّان، ومساحات هادئة تجمعك بالأهل والأصدقاء.</p>
+        <div class="stats-row" aria-label="مرافق البرج">
+          <div><strong><bdi>43 & 76</bdi></strong><span>طابقا المسابح</span></div>
+          <div><strong><bdi>4</bdi></strong><span>مسابح خاصة</span></div>
+          <div><strong>ملاعب</strong><span>تنس وسبا</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="amenities-guide" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#spark"/></svg>كل المرافق</button>
+          <button class="inline" type="button" data-open="gallery" data-slide="3" aria-haspopup="dialog">شاهد المسبح <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        </div>
       </div>
     </section>
 
+    <!-- 07. Sky Lounge & Downtown Dubai Location Scene -->
+    <section class="scene lounge" id="lounge" aria-labelledby="lounge-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/sky-lounge.webp" alt="">
+      </div>
+      <div class="copy">
+        <span class="kicker">06 · الموقع ولاونج السماء</span>
+        <h2 id="lounge-title">كل معالم دبي <br>على بُعد دقائق</h2>
+        <p>في قلب داون تاون دبي، تحيط بك نافورة دبي ودبي مول ودبي أوبرا، وعلى مسافة مريحة من مطار دبي الدولي ومركز دبي المالي.</p>
+        <div class="stats-row" aria-label="المسافات من البرج">
+          <div><strong><bdi>2</bdi> د</strong><span>دبي مول</span></div>
+          <div><strong><bdi>3</bdi> د</strong><span>نافورة دبي</span></div>
+          <div><strong><bdi>5</bdi> د</strong><span>دبي أوبرا</span></div>
+          <div><strong><bdi>15</bdi> د</strong><span>مطار دبي</span></div>
+        </div>
+        <div class="actions">
+          <button class="pill" type="button" data-open="location" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#map"/></svg>خريطة المعالم والمسافات</button>
+          <button class="inline" type="button" data-open="gallery" data-slide="5" aria-haspopup="dialog">شاهد اللاونج <svg aria-hidden="true"><use href="#photos"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08. Finale Scene -->
     <section class="scene finale" id="enquire" aria-labelledby="final-title">
       <div class="lens" aria-hidden="true"><img class="photo" src="assets/night.webp" alt=""></div>
       <div class="vapor west" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
       <div class="copy">
+        <span class="kicker">07 · الخطوة التالية</span>
         <h2 id="final-title">أيّ إطلالة <br>تختار لبيتك؟</h2>
-        <p>تواصل مع مركز مبيعات إعمار للسؤال عن المساكن المتاحة والأسعار ومواعيد المعاينة.</p>
-        <button class="pill" data-open="contact" aria-haspopup="dialog">تواصل مع المبيعات <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+        <p>احجز معاينة شخصية في دبي أو جولة افتراضية مباشرة، واستفسر عن الوحدات المتاحة والأسعار وخطط السداد.</p>
+        <div class="actions">
+          <button class="pill" type="button" data-open="contact" aria-haspopup="dialog">احجز معاينة خاصة <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+          <button class="inline" type="button" data-open="calculator" aria-haspopup="dialog">احسب خطتك <svg aria-hidden="true"><use href="#calc"/></svg></button>
+        </div>
       </div>
-      <p class="notice">تصوّر مستقلّ للمشروع. الصور توضيحية.</p>
+      <p class="notice">تصوّر مستقلّ للمشروع. الصور والخطط توضيحية.</p>
     </section>
 
+    <!-- Scroll-Choreographed Emirates A380 Cutout Layer -->
+    <div class="airspace" id="emirates-airspace" aria-hidden="true">
+      <div class="aircraft-wrap" id="emirates-wrap">
+        <span class="contrail top"></span>
+        <span class="contrail bottom"></span>
+        <img class="aircraft" id="emirates-plane" src="assets/emirates.webp" alt="">
+      </div>
+    </div>
+
+    <!-- Scroll HUD: Next Scene Cue -->
     <a href="#tower" class="next" aria-label="اكتشف البرج">
       <span>اكتشف البرج</span>
       <i class="circle"><svg aria-hidden="true"><use href="#down"/></svg></i>
     </a>
+
+    <!-- Vertical Progress & Altitude Rail -->
     <nav class="rail" aria-label="أقسام الجولة">
-      <a href="#home" aria-label="البداية"></a>
-      <a href="#tower" aria-label="البرج"></a>
-      <a href="#homes" aria-label="المساكن"></a>
-      <a href="#amenities" aria-label="المرافق"></a>
-      <a href="#enquire" aria-label="الاستفسار"></a>
+      <a href="#home" aria-label="البداية" data-label="البداية"></a>
+      <a href="#tower" aria-label="البرج" data-label="البرج"></a>
+      <a href="#lobby" aria-label="البهو" data-label="البهو"></a>
+      <a href="#homes" aria-label="المساكن" data-label="المساكن"></a>
+      <a href="#penthouse" aria-label="الأجنحة" data-label="الأجنحة"></a>
+      <a href="#amenities" aria-label="المرافق" data-label="المرافق"></a>
+      <a href="#lounge" aria-label="الموقع" data-label="الموقع"></a>
+      <a href="#enquire" aria-label="الاستفسار" data-label="الاستفسار"></a>
+      <div class="rail-alt" aria-live="off"><bdi id="hud-alt">0 م</bdi></div>
     </nav>
+
+    <!-- Quiet Top Progress Hairline -->
+    <div class="scroll-line" aria-hidden="true"><i id="scroll-fill"></i></div>
   </div>
 </main>
 
+<!-- =========================== DIALOGS =========================== -->
+
+<!-- 1. Navigation Menu -->
 <dialog id="menu" aria-label="قائمة الجولة">
   <div class="sheet">
-    <button class="circle dismiss" aria-label="إغلاق القائمة" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <button class="circle dismiss" type="button" aria-label="إغلاق القائمة" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="menu-head">
+      <span>فصول الجولة</span>
+      <small id="menu-saved-summary"></small>
+    </div>
     <nav aria-label="انتقل إلى">
-      <a href="#home">البداية</a>
-      <a href="#tower">البرج</a>
-      <a href="#homes">المساكن</a>
-      <a href="#amenities">المرافق</a>
-      <a href="#enquire">الاستفسار</a>
+      <a href="#home"><small>01</small> البداية</a>
+      <a href="#tower"><small>02</small> العمارة والارتفاع</a>
+      <a href="#lobby"><small>03</small> البهو والكونسيرج</a>
+      <a href="#homes"><small>04</small> المساكن والمخططات</a>
+      <a href="#penthouse"><small>05</small> الأجنحة والتمويل</a>
+      <a href="#amenities"><small>06</small> المرافق والسباحة</a>
+      <a href="#lounge"><small>07</small> الموقع ولاونج السماء</a>
+      <a href="#enquire"><small>08</small> احجز معاينة</a>
     </nav>
-    <button class="inline" data-open="gallery"><svg aria-hidden="true"><use href="#photos"/></svg>معرض الصور</button>
+    <div class="menu-tools">
+      <button type="button" data-open="units"><svg aria-hidden="true"><use href="#plan"/></svg> مستكشف المخططات</button>
+      <button type="button" data-open="altitude"><svg aria-hidden="true"><use href="#height"/></svg> مقياس الارتفاع</button>
+      <button type="button" data-open="calculator"><svg aria-hidden="true"><use href="#calc"/></svg> حاسبة التملك</button>
+      <button type="button" data-open="location"><svg aria-hidden="true"><use href="#map"/></svg> خريطة المعالم</button>
+      <button type="button" data-open="amenities-guide"><svg aria-hidden="true"><use href="#spark"/></svg> دليل المرافق</button>
+      <button type="button" data-open="gallery"><svg aria-hidden="true"><use href="#photos"/></svg> معرض الصور (<bdi>9</bdi>)</button>
+    </div>
   </div>
 </dialog>
 
+<!-- 2. Enhanced Contact & Private Viewing Booking Dialog -->
 <dialog id="contact" aria-labelledby="contact-title">
-  <div class="sheet">
-    <button class="circle dismiss" aria-label="إغلاق نافذة الاستفسار" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+  <div class="sheet contact-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق نافذة الحجز" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     <svg class="emblem" aria-hidden="true"><use href="#logo"/></svg>
-    <h2 id="contact-title">استفسر عن مسكن</h2>
-    <p>اختر طريقة التواصل مع مركز مبيعات إعمار في دبي.</p>
-    <a class="channel" href="tel:80036227"><svg aria-hidden="true"><use href="#phone"/></svg>داخل الإمارات<bdi>800 36227</bdi></a>
-    <a class="channel" href="tel:+97143661688"><svg aria-hidden="true"><use href="#phone"/></svg>من خارج الإمارات<bdi>+971 4 366 1688</bdi></a>
-    <a class="pill" href="https://www.burjkhalifa.ae/contact-us/" target="_blank" rel="noopener">نموذج التواصل الرسمي <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+    <h2 id="contact-title">احجز معاينة خاصة</h2>
+    <p class="lead">اختر نوع الوحدة والموعد المناسب أو تواصل مباشرةً مع مركز مبيعات إعمار في دبي.</p>
+
+    <div class="seg-tabs" role="tablist" aria-label="خيارات التواصل">
+      <button type="button" role="tab" aria-selected="true" data-contact-tab="form">نموذج الحجز</button>
+      <button type="button" role="tab" aria-selected="false" data-contact-tab="saved">طلباتي وقنوات الاتصال <span id="saved-count"></span></button>
+    </div>
+
+    <div data-contact-panel="form">
+      <form id="booking-form" novalidate>
+        <div class="form-grid">
+          <label class="field">
+            <span>الاسم الكامل</span>
+            <input type="text" id="bf-name" name="name" placeholder="مثال: خالد المنصوري" required autocomplete="name">
+          </label>
+          <label class="field">
+            <span>رقم الهاتف</span>
+            <input type="tel" id="bf-phone" name="phone" placeholder="+971 50 000 0000" required dir="ltr" autocomplete="tel">
+          </label>
+        </div>
+        <label class="field">
+          <span>البريد الإلكتروني</span>
+          <input type="email" id="bf-email" name="email" placeholder="name@example.com" required dir="ltr" autocomplete="email">
+        </label>
+        <div class="form-grid">
+          <label class="field">
+            <span>نوع الوحدة</span>
+            <select id="bf-unit" name="unit">
+              <option value="استوديو">استوديو</option>
+              <option value="غرفة نوم واحدة">غرفة نوم واحدة</option>
+              <option value="غرفتا نوم" selected>غرفتا نوم</option>
+              <option value="ثلاث غرف نوم">ثلاث غرف نوم</option>
+              <option value="أربع غرف نوم">أربع غرف نوم</option>
+              <option value="جناح بنتهاوس">جناح بنتهاوس</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>طريقة المعاينة</span>
+            <select id="bf-mode" name="mode">
+              <option value="معاينة شخصية في دبي">معاينة شخصية في دبي</option>
+              <option value="جولة افتراضية مباشرة">جولة افتراضية مباشرة</option>
+              <option value="استشارة هاتفية">استشارة هاتفية</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid">
+          <label class="field">
+            <span>التاريخ المفضّل</span>
+            <input type="date" id="bf-date" name="date">
+          </label>
+          <label class="field">
+            <span>ملاحظة أو ميزانية (اختياري)</span>
+            <input type="text" id="bf-note" name="note" placeholder="مثال: إطلالة النافورة">
+          </label>
+        </div>
+        <p class="form-error" id="bf-error" role="alert" hidden></p>
+        <button class="pill submit-btn" type="submit">تأكيد طلب المعاينة <svg aria-hidden="true"><use href="#check"/></svg></button>
+      </form>
+      <div class="booking-success" id="booking-success" hidden>
+        <i class="circle ok-icon"><svg aria-hidden="true"><use href="#check"/></svg></i>
+        <h3>تم تسجيل طلبك محلياً بنجاح</h3>
+        <p id="booking-ref-text"></p>
+        <p class="sub">هذا النموذج تجريبي مستقلّ يحفظ طلبك على جهازك. للتواصل الفعلي مع إعمار استخدم القنوات الرسمية في تبويب «طلباتي وقنوات الاتصال».</p>
+        <button class="inline" type="button" id="new-booking-btn">إضافة طلب جديد</button>
+      </div>
+    </div>
+
+    <div data-contact-panel="saved" hidden>
+      <div class="saved-section">
+        <h3>قنوات إعمار الرسمية</h3>
+        <a class="channel" href="tel:80036227"><svg aria-hidden="true"><use href="#phone"/></svg>داخل الإمارات<bdi>800 36227</bdi></a>
+        <a class="channel" href="tel:+97143661688"><svg aria-hidden="true"><use href="#phone"/></svg>من خارج الإمارات<bdi>+971 4 366 1688</bdi></a>
+        <a class="pill" href="https://www.burjkhalifa.ae/contact-us/" target="_blank" rel="noopener">نموذج التواصل الرسمي <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+      </div>
+      <div class="saved-section" id="saved-bookings-wrap">
+        <h3>طلبات المعاينة المحفوظة</h3>
+        <div id="saved-bookings-list"></div>
+      </div>
+      <div class="saved-section" id="saved-favs-wrap">
+        <h3>الوحدات المفضّلة</h3>
+        <div id="saved-favs-list"></div>
+      </div>
+    </div>
   </div>
 </dialog>
 
+<!-- 3. Enhanced 9-Photo Gallery with Thumbnails -->
 <dialog id="gallery" aria-label="معرض الصور" aria-roledescription="عرض شرائح">
   <div class="gallery-shell">
-    <button class="circle dismiss" aria-label="إغلاق المعرض" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <button class="circle dismiss" type="button" aria-label="إغلاق المعرض" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
     <div class="slides">
-      <img src="assets/living.webp" alt="غرفة المعيشة" decoding="async">
-      <img src="assets/dining.webp" alt="غرفة الطعام" loading="lazy" decoding="async" hidden>
-      <img src="assets/sleep.webp" alt="غرفة النوم" loading="lazy" decoding="async" hidden>
-      <img src="assets/pool.webp" alt="المسبح" decoding="async" hidden>
+      <img src="assets/living.webp" alt="غرفة المعيشة البانورامية" data-note="إطلالات ممتدة عبر زجاج من الأرض إلى السقف" decoding="async">
+      <img src="assets/dining.webp" alt="غرفة الطعام العائلية" data-note="تشطيبات دافئة وإضاءة مسائية هادئة" loading="lazy" decoding="async" hidden>
+      <img src="assets/sleep.webp" alt="غرفة النوم الرئيسية" data-note="تصميم هادئ يعزل ضجيج المدينة" loading="lazy" decoding="async" hidden>
+      <img src="assets/pool.webp" alt="المسبح السماوي" data-note="مسبح خاص بالسكّان في الطابقين 43 و76" decoding="async" hidden>
+      <img src="assets/penthouse.webp" alt="جناح الشروق العلوي" data-note="شرفة خاصة تطل على السحاب عند الفجر" loading="lazy" decoding="async" hidden>
+      <img src="assets/sky-lounge.webp" alt="لاونج السماء المسائي" data-note="جلسات خاصة مطلّة على وسط مدينة دبي" loading="lazy" decoding="async" hidden>
+      <img src="assets/lobby.webp" alt="بهو الاستقبال والكونسيرج" data-note="مدخل سكني خاص بارتفاع مزدوج" loading="lazy" decoding="async" hidden>
+      <img src="assets/facade.webp" alt="الواجهة الزجاجية للبرج" data-note="تصميم متدرّج بارتفاع 828 متراً" loading="lazy" decoding="async" hidden>
+      <img src="assets/night.webp" alt="برج خليفة ليلاً" data-note="إضاءة أيقونية في قلب داون تاون دبي" loading="lazy" decoding="async" hidden>
     </div>
     <div class="caption">
-      <button class="circle previous" aria-label="الصورة السابقة"><svg aria-hidden="true"><use href="#down"/></svg></button>
-      <div><p aria-live="polite"></p><small>صور تصوّرية للمشروع</small></div>
-      <button class="circle following" aria-label="الصورة التالية"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <button class="circle previous" type="button" aria-label="الصورة السابقة"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <div>
+        <p aria-live="polite"></p>
+        <small id="gallery-note"></small>
+        <small class="gallery-index" id="gallery-counter"></small>
+      </div>
+      <button class="circle following" type="button" aria-label="الصورة التالية"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+    <div class="thumbs" id="gallery-thumbs" role="tablist" aria-label="اختيار صورة"></div>
+  </div>
+</dialog>
+
+<!-- 4. Interactive Altitude Explorer Dialog -->
+<dialog id="altitude" aria-labelledby="altitude-title">
+  <div class="sheet wide-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق مقياس الارتفاع" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="dialog-top">
+      <div>
+        <span class="kicker">مقياس الارتفاع التفاعلي</span>
+        <h2 id="altitude-title">رحلة رأسية حتى <bdi>828</bdi> متراً</h2>
+      </div>
+      <div class="unit-switch" role="group" aria-label="وحدة القياس">
+        <button type="button" aria-pressed="true" data-alt-unit="m">متر</button>
+        <button type="button" aria-pressed="false" data-alt-unit="ft">قدم</button>
+      </div>
+    </div>
+
+    <div class="altitude-layout">
+      <div class="tower-meter" aria-hidden="true">
+        <svg viewBox="0 0 180 420" class="tower-svg">
+          <defs>
+            <linearGradient id="spireGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#f4c578" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#f4c578" stop-opacity="0.95"/>
+            </linearGradient>
+          </defs>
+          <!-- Full silhouette -->
+          <path d="M90 10 L93 58 L97 58 L99 102 L104 102 L107 156 L114 156 L118 220 L127 220 L132 292 L144 292 L150 370 L164 405 L16 405 L30 370 L36 292 L48 292 L53 220 L62 220 L66 156 L73 156 L76 102 L81 102 L83 58 L87 58 Z"
+                fill="none" stroke="rgba(255,253,246,0.28)" stroke-width="1.2"/>
+          <!-- Active illuminated elevation clip -->
+          <clipPath id="alt-clip"><rect id="alt-clip-rect" x="0" y="200" width="180" height="220"/></clipPath>
+          <path d="M90 10 L93 58 L97 58 L99 102 L104 102 L107 156 L114 156 L118 220 L127 220 L132 292 L144 292 L150 370 L164 405 L16 405 L30 370 L36 292 L48 292 L53 220 L62 220 L66 156 L73 156 L76 102 L81 102 L83 58 L87 58 Z"
+                fill="url(#spireGrad)" clip-path="url(#alt-clip)"/>
+          <line id="alt-beam" x1="8" x2="172" y1="200" y2="200" stroke="#f4c578" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <circle id="alt-dot" cx="90" cy="200" r="4.5" fill="#fffdf6" stroke="#f4c578" stroke-width="2"/>
+        </svg>
+        <input type="range" id="alt-slider" min="0" max="828" value="274" step="1" aria-label="اختر الارتفاع بالمتر">
+      </div>
+
+      <div class="altitude-info">
+        <div class="alt-readout">
+          <strong id="alt-height-val"><bdi>274 م</bdi></strong>
+          <span id="alt-floor-val">الطابق 76</span>
+        </div>
+        <h3 id="alt-stage-name">نادي السكّان والمسبح العلوي</h3>
+        <p id="alt-stage-desc"></p>
+
+        <div class="alt-metrics">
+          <div><span class="lbl">مدى الرؤية التقريبي</span><strong id="alt-horizon"><bdi>59 كم</bdi></strong></div>
+          <div><span class="lbl">درجة الحرارة مقارنة بالأرض</span><strong id="alt-temp"><bdi>−1.8°م</bdi></strong></div>
+          <div><span class="lbl">زمن الوصول بالمصعد</span><strong id="alt-elevator"><bdi>28 ث</bdi></strong></div>
+        </div>
+
+        <div class="alt-stops" id="alt-stops" role="list" aria-label="محطات البرج"></div>
+      </div>
     </div>
   </div>
 </dialog>
+
+<!-- 5. Residences & Interactive CAD Floor Plan Explorer -->
+<dialog id="units" aria-labelledby="units-title">
+  <div class="sheet xl-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق مستكشف المخططات" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="dialog-top">
+      <div>
+        <span class="kicker">مستكشف المساكن والمخططات</span>
+        <h2 id="units-title">اختر مسكنك وقارن المواصفات</h2>
+      </div>
+      <div class="toolbar-inline">
+        <div class="unit-switch" role="group" aria-label="وحدة المساحة">
+          <button type="button" aria-pressed="true" data-area-unit="sqm">م²</button>
+          <button type="button" aria-pressed="false" data-area-unit="sqft">قدم²</button>
+        </div>
+        <div class="unit-switch" role="group" aria-label="العملة">
+          <button type="button" aria-pressed="true" data-currency="AED">AED</button>
+          <button type="button" aria-pressed="false" data-currency="USD">USD</button>
+          <button type="button" aria-pressed="false" data-currency="SAR">SAR</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="تصفية الوحدات">
+      <button type="button" role="tab" aria-selected="true" data-filter="all">الكل (<bdi>6</bdi>)</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="studio">استوديو</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="1br">غرفة</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="2br">غرفتان</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="3br">3 غرف</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="4br">4 غرف</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="penthouse">بنتهاوس</button>
+      <button type="button" role="tab" aria-selected="false" data-filter="favorites">المفضّلة <span id="fav-tab-count"></span></button>
+    </div>
+
+    <div class="units-grid" id="units-grid"></div>
+
+    <div class="compare-bar" id="compare-bar" hidden>
+      <span id="compare-bar-text">اختر وحدتين للمقارنة</span>
+      <div class="compare-bar-actions">
+        <button type="button" class="pill" id="open-compare-btn" disabled>عرض المقارنة</button>
+        <button type="button" class="inline" id="clear-compare-btn">مسح الاختيار</button>
+      </div>
+    </div>
+
+    <div class="compare-panel" id="compare-panel" hidden>
+      <div class="compare-head">
+        <h3>مقارنة جانبية للوحدتين</h3>
+        <button type="button" class="inline" id="close-compare-btn">إغلاق المقارنة</button>
+      </div>
+      <div class="compare-table" id="compare-table"></div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 6. Mortgage & Payment Plan Calculator -->
+<dialog id="calculator" aria-labelledby="calc-title">
+  <div class="sheet wide-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق حاسبة التملك" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="dialog-top">
+      <div>
+        <span class="kicker">حاسبة التملك والتمويل</span>
+        <h2 id="calc-title">قدّر دفعتك الشهرية بدقّة</h2>
+      </div>
+      <div class="unit-switch" role="group" aria-label="العملة">
+        <button type="button" aria-pressed="true" data-calc-currency="AED">AED</button>
+        <button type="button" aria-pressed="false" data-calc-currency="USD">USD</button>
+        <button type="button" aria-pressed="false" data-calc-currency="SAR">SAR</button>
+      </div>
+    </div>
+
+    <div class="seg-tabs" role="tablist" aria-label="نوع الخطة">
+      <button type="button" role="tab" aria-selected="true" data-calc-mode="mortgage">تمويل عقاري</button>
+      <button type="button" role="tab" aria-selected="false" data-calc-mode="plan">خطة سداد 60 / 40</button>
+    </div>
+
+    <div class="calc-layout">
+      <div class="calc-controls">
+        <label class="field">
+          <span>اختيار سريع لنوع الوحدة</span>
+          <select id="calc-preset">
+            <option value="2200000">استوديو — 2.2 مليون درهم</option>
+            <option value="3400000">غرفة نوم — 3.4 مليون درهم</option>
+            <option value="5800000" selected>غرفتا نوم — 5.8 مليون درهم</option>
+            <option value="9500000">3 غرف نوم — 9.5 مليون درهم</option>
+            <option value="16500000">4 غرف نوم — 16.5 مليون درهم</option>
+            <option value="38000000">جناح بنتهاوس — 38 مليون درهم</option>
+          </select>
+        </label>
+
+        <div class="slider-group">
+          <div><span>قيمة العقار التقديرية</span><strong id="calc-price-lbl"></strong></div>
+          <input type="range" id="calc-price" min="1800000" max="45000000" step="100000" value="5800000" aria-label="قيمة العقار">
+        </div>
+
+        <div class="slider-group">
+          <div><span>الدفعة الأولى</span><strong id="calc-down-lbl"></strong></div>
+          <input type="range" id="calc-down" min="20" max="80" step="5" value="25" aria-label="نسبة الدفعة الأولى">
+        </div>
+
+        <div id="mortgage-fields">
+          <div class="slider-group">
+            <div><span>مدّة التمويل</span><strong id="calc-years-lbl"></strong></div>
+            <input type="range" id="calc-years" min="5" max="25" step="1" value="20" aria-label="مدّة التمويل بالسنوات">
+          </div>
+          <div class="slider-group">
+            <div><span>نسبة الفائدة السنوية</span><strong id="calc-rate-lbl"></strong></div>
+            <input type="range" id="calc-rate" min="2.5" max="7.5" step="0.1" value="4.2" aria-label="نسبة الفائدة السنوية">
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <span class="lbl" id="calc-main-label">القسط الشهري التقديري</span>
+        <strong class="calc-hero" id="calc-monthly-val"></strong>
+
+        <div class="calc-bar" aria-hidden="true">
+          <i id="bar-down"></i>
+          <i id="bar-principal"></i>
+          <i id="bar-interest"></i>
+        </div>
+        <div class="calc-legend">
+          <span><em class="dot-down"></em> الدفعة الأولى <b id="leg-down"></b></span>
+          <span><em class="dot-prin"></em> أصل التمويل <b id="leg-prin"></b></span>
+          <span id="leg-int-wrap"><em class="dot-int"></em> إجمالي الأرباح <b id="leg-int"></b></span>
+        </div>
+
+        <div class="calc-breakdown" id="calc-breakdown"></div>
+        <p class="calc-note">أرقام تقديرية لأغراض التخطيط فقط وقد تختلف حسب البنك والرسوم التنظيمية (مثل رسوم دائرة الأراضي والأملاك).</p>
+        <button class="pill" type="button" id="calc-enquire-btn">اطلب عرض سعر بهذه الخطة <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- 7. Amenities & Resident Privileges Guide -->
+<dialog id="amenities-guide" aria-labelledby="amenities-guide-title">
+  <div class="sheet xl-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق دليل المرافق" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <span class="kicker">دليل المرافق والخدمات</span>
+    <h2 id="amenities-guide-title">حياة متكاملة داخل المعلم الأطول في العالم</h2>
+    <div class="amenities-grid">
+      <article>
+        <span class="num">01</span>
+        <h3>المسابح السماوية</h3>
+        <p>مسابح داخلية وخارجية مع جاكوزي في الطابقين <bdi>43</bdi> و<bdi>76</bdi> بإطلالات مفتوحة على أفق دبي.</p>
+        <small>الطابقان 43 و76 · خاصة بالسكّان</small>
+      </article>
+      <article>
+        <span class="num">02</span>
+        <h3>نادي اللياقة والسبا</h3>
+        <p>صالات رياضية متطوّرة منفصلة ومشتركة، وغرف ساونا وبخار ومرافق استشفاء مائية.</p>
+        <small>متاح يومياً · إشراف تدريبي</small>
+      </article>
+      <article>
+        <span class="num">03</span>
+        <h3>الكونسيرج والخصوصية</h3>
+        <p>ثلاثة مداخل مستقلة للسكّان، أمن على مدار الساعة، وخدمة صفّ السيارات واستقبال الزوار.</p>
+        <small>خدمة 24/7 · وصول ذكي</small>
+      </article>
+      <article>
+        <span class="num">04</span>
+        <h3>مكتبة ولاونج السكّان</h3>
+        <p>قاعات هادئة للقراءة والاجتماعات والمناسبات الخاصة، ولاونج بانورامي يستقبل ضيوفك فوق الغيم.</p>
+        <small>مساحات ضيافة محجوزة مسبقاً</small>
+      </article>
+      <article>
+        <span class="num">05</span>
+        <h3>ملاعب التنس والحدائق</h3>
+        <p>مسطحات خضراء وملاعب تنس خارجية تحيط بها ممرات للمشي والهدوء في قلب وسط المدينة.</p>
+        <small>الطابق الأرضي والمنصة</small>
+      </article>
+      <article>
+        <span class="num">06</span>
+        <h3>الربط المباشر بدبي مول</h3>
+        <p>ممر داخلي مكيّف يصل مباشرة إلى متاجر دبي مول ومطاعمه ومترو دبي دون مغادرة المبنى.</p>
+        <small>دقيقتان مشياً</small>
+      </article>
+    </div>
+    <div class="guide-actions">
+      <button class="pill" type="button" data-open="gallery" data-slide="3">استعرض الصور</button>
+      <button class="inline" type="button" data-open="contact">احجز جولة للمرافق <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<!-- 8. Interactive Downtown Dubai Location & Distances Map -->
+<dialog id="location" aria-labelledby="location-title">
+  <div class="sheet wide-sheet">
+    <button class="circle dismiss" type="button" aria-label="إغلاق خريطة المعالم" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="dialog-top">
+      <div>
+        <span class="kicker">الموقع والمعالم القريبة</span>
+        <h2 id="location-title">وسط مدينة دبي — مركز الحركة والهدوء</h2>
+      </div>
+      <div class="unit-switch" role="group" aria-label="طريقة التنقّل">
+        <button type="button" aria-pressed="true" data-travel="drive">بالسيارة</button>
+        <button type="button" aria-pressed="false" data-travel="walk">سيراً</button>
+      </div>
+    </div>
+
+    <div class="location-layout">
+      <div class="map-canvas" aria-label="مخطط توضيحي لمعالم وسط مدينة دبي">
+        <svg viewBox="0 0 520 340" class="dubai-map-svg">
+          <!-- Architectural street grid -->
+          <path d="M0 245 Q180 230 520 155" stroke="rgba(255,253,246,0.14)" stroke-width="10" fill="none"/>
+          <path d="M0 245 Q180 230 520 155" stroke="rgba(244,197,120,0.22)" stroke-width="1" stroke-dasharray="6 8" fill="none"/>
+          <path d="M120 340 Q210 210 290 0" stroke="rgba(255,253,246,0.1)" stroke-width="4" fill="none"/>
+          <path d="M220 340 Q290 210 380 40" stroke="rgba(255,253,246,0.08)" stroke-width="2.5" fill="none"/>
+          <!-- Fountain lake contour -->
+          <ellipse cx="268" cy="184" rx="52" ry="20" transform="rotate(-14 268 184)" fill="rgba(76,149,214,0.22)" stroke="rgba(160,206,245,0.4)" stroke-width="1"/>
+          <!-- Concentric distance rings -->
+          <circle cx="245" cy="155" r="55" fill="none" stroke="rgba(244,197,120,0.2)" stroke-dasharray="3 5"/>
+          <circle cx="245" cy="155" r="115" fill="none" stroke="rgba(255,253,246,0.12)" stroke-dasharray="3 6"/>
+          <!-- Burj Khalifa center beacon -->
+          <g class="map-center" transform="translate(245,155)">
+            <circle r="11" fill="#f4c578" fill-opacity="0.22"/>
+            <circle r="5" fill="#f4c578"/>
+            <text y="-16" text-anchor="middle" fill="#fffdf6" font-size="11.5" font-weight="500">برج خليفة</text>
+          </g>
+          <g id="map-pins"></g>
+        </svg>
+      </div>
+
+      <div class="landmarks-list" id="landmarks-list"></div>
+    </div>
+  </div>
+</dialog>
+
 </body>
 </html>
