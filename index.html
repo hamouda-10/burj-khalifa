@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123553">
+  <meta name="description" content="جولة تصوّرية في مساكن برج خليفة بدبي، من الواجهة الزجاجية إلى إطلالات المدينة ومرافق السكّان.">
+  <title>مساكن برج خليفة في دبي | ذُرى</title>
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" href="assets/alexandria.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/hero.webp" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/gsap.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 40 64">
+    <path d="M2 61V44l4-2v16M10 57V31l4-2v26M18 54V12L20 2l2 10v42M26 55V22l4 2v33M34 58V36l4 2v23" stroke-linecap="butt" stroke-width="1.7"/>
+  </symbol>
+  <symbol id="diagonal" viewBox="0 0 24 24"><path d="M19.5 19.5 5 5m0 12V5h12"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-7-7 7 7 7-7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.6-8 12-8 12s-8-6.4-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21.2 14.5A9.5 9.5 0 0 1 9.6 2.8a9.5 9.5 0 1 0 11.6 11.7z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2.5M12 20.5V23M1 12h2.5m17 0H23M4.2 4.2 6 6m12 12 1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8"/></symbol>
+  <symbol id="photos" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="15.5" cy="8.5" r="1.5"/><path d="m3 17 5-5q1-1 2 0l6 6m-2-2 3-3q1-1 2 0l2 2"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M5.5 3H9l1.6 5.3-2.2 2.2a14 14 0 0 0 5.1 5.1l2.2-2.2L21 15v3.5a2.6 2.6 0 0 1-2.8 2.5A17 17 0 0 1 3 5.8 2.6 2.6 0 0 1 5.5 3Z"/></symbol>
+</svg>
+
+<header class="mast">
+  <a class="brand" href="#home" aria-label="ذُرى، العودة إلى البداية">
+    <svg aria-hidden="true"><use href="#logo"/></svg>
+    <span>ذُرى<small>للعقارات</small></span>
+  </a>
+  <div class="tools">
+    <button class="menu-button circle" aria-label="افتح القائمة" aria-haspopup="dialog" data-open="menu">
+      <svg aria-hidden="true" viewBox="0 0 26 26"><path d="M3 9.5h20M3 16.5h20"/></svg>
+    </button>
+    <button class="pill" aria-haspopup="dialog" data-open="contact">استفسر الآن <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+  </div>
+</header>
+
+<main id="journey" aria-label="جولة في برج خليفة">
+  <div class="stage">
+    <section class="scene cover" id="home" aria-label="برج خليفة">
+      <div class="plate" aria-hidden="true">
+        <div class="backdrop">
+          <img src="assets/hero.webp" fetchpriority="high" alt="">
+          <img class="dusk" src="assets/night.webp" alt="">
+        </div>
+        <div class="tower">
+          <img src="assets/hero.webp" alt="">
+          <img class="dusk" src="assets/night.webp" alt="">
+        </div>
+      </div>
+      <div class="haze" aria-hidden="true"></div>
+      <h1 aria-label="برج خليفة">
+        <span class="word burj"><b>بــــــرج</b><small lang="en" dir="ltr">Burj</small></span>
+        <span class="word khalifa"><b>خليفة</b><small lang="en" dir="ltr">Khalifa</small></span>
+      </h1>
+      <svg viewBox="0 0 250 100" class="flock" aria-hidden="true" fill="currentColor" stroke="none">
+        <path d="M4 49q7-2 13 3 3-6 14-6-9 2-12 8l-3 1Q11 50 4 49"/>
+        <path d="M51 69q9-1 16 5 8-8 22-6-15 1-20 9h-3q-5-6-15-8"/>
+        <path d="M98 33q8 0 15 6 2-9 14-13-10 6-12 15l-3 1q-4-6-14-9"/>
+        <path d="M148 57q7-4 11-2 5-5 12-4-6 1-11 6-5-2-12 0"/>
+        <path d="M174 18q8-1 12 4 4-6 14-7-10 3-13 9h-2q-5-5-11-6"/>
+        <path d="M221 40q7 0 10 2 4-6 13-7-9 3-12 9-6-3-11-4"/>
+      </svg>
+      <div class="vapor west" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
+      <div class="vapor east" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
+      <div class="sun-control" role="group" aria-label="إضاءة المشهد">
+        <button aria-pressed="true" title="الشروق" aria-label="الشروق" data-sky="day"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <button aria-pressed="false" title="الليل" aria-label="الليل" data-sky="night"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+      <a class="place" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener" aria-label="عرض موقع برج خليفة على الخريطة"><svg aria-hidden="true"><use href="#pin"/></svg>وسط مدينة دبي</a>
+    </section>
+
+    <section class="scene building" id="tower" aria-labelledby="tower-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/facade.webp" alt="">
+        <img class="detail" src="assets/facade.webp" alt="">
+      </div>
+      <div class="copy">
+        <h2 id="tower-title">من هنا <br>ترى دبي كلّها</h2>
+        <p>يرتفع برج خليفة <bdi>828</bdi> متراً في قلب دبي. تلتفّ أجنحته الثلاثة حول محور واحد، فتتغيّر الإطلالة من طابق إلى آخر.</p>
+        <a class="inline" href="https://www.google.com/maps/search/?api=1&amp;query=Burj+Khalifa+Dubai" target="_blank" rel="noopener">الموقع على الخريطة <svg aria-hidden="true"><use href="#pin"/></svg></a>
+      </div>
+    </section>
+
+    <section class="scene homes" id="homes" aria-labelledby="homes-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/living.webp" alt="">
+        <img class="detail" src="assets/living.webp" alt="">
+      </div>
+      <div class="copy">
+        <h2 id="homes-title">دبي من <br>غرفة المعيشة</h2>
+        <p>تضمّ مساكن برج خليفة <bdi>900</bdi> وحدة سكنية، من استوديو لشخص واحد إلى شقّة عائلية بأربع غرف نوم.</p>
+        <button class="pill" data-open="gallery" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#photos"/></svg>معرض المساكن</button>
+      </div>
+    </section>
+
+    <section class="scene pool" id="amenities" aria-labelledby="pool-title">
+      <div class="lens" aria-hidden="true">
+        <img class="photo" src="assets/pool.webp" alt="">
+        <img class="detail" src="assets/pool.webp" alt="">
+      </div>
+      <div class="copy">
+        <h2 id="pool-title">سباحة فوق <br>أفق المدينة</h2>
+        <p>في الطابقين <bdi>43</bdi> و<bdi>76</bdi>، مسابح وجاكوزي وصالات لياقة خاصة بالسكّان، ومساحات تجمعك بالأهل والأصدقاء.</p>
+        <button class="inline" data-open="gallery" data-slide="3" aria-haspopup="dialog">شاهد المسبح <svg aria-hidden="true"><use href="#photos"/></svg></button>
+      </div>
+    </section>
+
+    <section class="scene finale" id="enquire" aria-labelledby="final-title">
+      <div class="lens" aria-hidden="true"><img class="photo" src="assets/night.webp" alt=""></div>
+      <div class="vapor west" aria-hidden="true"><img src="assets/cloud.webp" alt=""></div>
+      <div class="copy">
+        <h2 id="final-title">أيّ إطلالة <br>تختار لبيتك؟</h2>
+        <p>تواصل مع مركز مبيعات إعمار للسؤال عن المساكن المتاحة والأسعار ومواعيد المعاينة.</p>
+        <button class="pill" data-open="contact" aria-haspopup="dialog">تواصل مع المبيعات <svg aria-hidden="true"><use href="#diagonal"/></svg></button>
+      </div>
+      <p class="notice">تصوّر مستقلّ للمشروع. الصور توضيحية.</p>
+    </section>
+
+    <a href="#tower" class="next" aria-label="اكتشف البرج">
+      <span>اكتشف البرج</span>
+      <i class="circle"><svg aria-hidden="true"><use href="#down"/></svg></i>
+    </a>
+    <nav class="rail" aria-label="أقسام الجولة">
+      <a href="#home" aria-label="البداية"></a>
+      <a href="#tower" aria-label="البرج"></a>
+      <a href="#homes" aria-label="المساكن"></a>
+      <a href="#amenities" aria-label="المرافق"></a>
+      <a href="#enquire" aria-label="الاستفسار"></a>
+    </nav>
+  </div>
+</main>
+
+<dialog id="menu" aria-label="قائمة الجولة">
+  <div class="sheet">
+    <button class="circle dismiss" aria-label="إغلاق القائمة" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <nav aria-label="انتقل إلى">
+      <a href="#home">البداية</a>
+      <a href="#tower">البرج</a>
+      <a href="#homes">المساكن</a>
+      <a href="#amenities">المرافق</a>
+      <a href="#enquire">الاستفسار</a>
+    </nav>
+    <button class="inline" data-open="gallery"><svg aria-hidden="true"><use href="#photos"/></svg>معرض الصور</button>
+  </div>
+</dialog>
+
+<dialog id="contact" aria-labelledby="contact-title">
+  <div class="sheet">
+    <button class="circle dismiss" aria-label="إغلاق نافذة الاستفسار" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <svg class="emblem" aria-hidden="true"><use href="#logo"/></svg>
+    <h2 id="contact-title">استفسر عن مسكن</h2>
+    <p>اختر طريقة التواصل مع مركز مبيعات إعمار في دبي.</p>
+    <a class="channel" href="tel:80036227"><svg aria-hidden="true"><use href="#phone"/></svg>داخل الإمارات<bdi>800 36227</bdi></a>
+    <a class="channel" href="tel:+97143661688"><svg aria-hidden="true"><use href="#phone"/></svg>من خارج الإمارات<bdi>+971 4 366 1688</bdi></a>
+    <a class="pill" href="https://www.burjkhalifa.ae/contact-us/" target="_blank" rel="noopener">نموذج التواصل الرسمي <svg aria-hidden="true"><use href="#diagonal"/></svg></a>
+  </div>
+</dialog>
+
+<dialog id="gallery" aria-label="معرض الصور" aria-roledescription="عرض شرائح">
+  <div class="gallery-shell">
+    <button class="circle dismiss" aria-label="إغلاق المعرض" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="slides">
+      <img src="assets/living.webp" alt="غرفة المعيشة" decoding="async">
+      <img src="assets/dining.webp" alt="غرفة الطعام" loading="lazy" decoding="async" hidden>
+      <img src="assets/sleep.webp" alt="غرفة النوم" loading="lazy" decoding="async" hidden>
+      <img src="assets/pool.webp" alt="المسبح" decoding="async" hidden>
+    </div>
+    <div class="caption">
+      <button class="circle previous" aria-label="الصورة السابقة"><svg aria-hidden="true"><use href="#down"/></svg></button>
+      <div><p aria-live="polite"></p><small>صور تصوّرية للمشروع</small></div>
+      <button class="circle following" aria-label="الصورة التالية"><svg aria-hidden="true"><use href="#down"/></svg></button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>
